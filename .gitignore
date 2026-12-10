@@ -1,0 +1,5 @@
+# Original GIFs (140MB and 23MB) are too big for GitHub; the site uses the MP4 versions.
+*.gif
+# Uncropped backup, not used by the site
+assets/world-to-scale/cover-full.jpg
+node_modules/

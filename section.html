@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World, to Scale — Living Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="section-header">
+    <a class="back-arrow" href="index.html" aria-label="Back to Living Archive">
+      <img src="assets/right-arrow.png" alt="" width="56" height="70">
+    </a>
+    <h1 class="section-title" id="section-title">WORLD, TO SCALE</h1>
+  </header>
+
+  <main class="section-body">
+    <img class="rule" src="assets/line.svg" alt="" width="1394" height="1">
+    <div class="gallery" id="gallery"></div>
+    <img class="rule" src="assets/line.svg" alt="" width="1394" height="1">
+
+    <section class="flipbook" id="flipbook" hidden></section>
+
+    <img class="rule" src="assets/line.svg" alt="" width="1394" height="1" hidden>
+    <section class="spreads" id="spreads" hidden></section>
+
+    <img class="rule" src="assets/line.svg" alt="" width="1394" height="1" hidden>
+    <section class="feature-rows" id="feature-rows" hidden></section>
+
+    <img class="rule" src="assets/line.svg" alt="" width="1394" height="1" hidden>
+    <section class="book-photos" id="book-photos" hidden></section>
+  </main>
+
+  <script src="flipbook.js"></script>
+
+  <script>
+    // One template for every archive section: ?s=<id> picks the title.
+    // Images fill the gallery in order, one tile each.
+    const sections = {
+      "world-to-scale": {
+        title: "WORLD, TO SCALE",
+        name: "World, to Scale",
+        images: [
+          { src: "assets/world-to-scale/photo-01.jpg", alt: "A hand holding open a book at a bookshop: page 38 reads Saturday, Aug 12, 2023 18:10, Baiyangdian, HeBei, China, [Frame.9]; page 39 shows a window looking onto sunlit leaves" },
+          { src: "assets/world-to-scale/photo-02.jpg", alt: "An open book with two textured close-ups, captioned La Brea Tar Pits, California, USA, 2023 and Buried Sunshines Burn, 2023, Detail" },
+          { src: "assets/world-to-scale/photo-03.jpg", alt: "An open book, pages 148–149, with blurry color photos of flower displays, captioned Images from pp. 116–149 courtesy of Xueli Wang" },
+          { src: "assets/world-to-scale/photo-04.jpg", alt: "Bookshop wall of plywood shelves displaying art books and zines face-out, including Salvation Jimmy De Sana, Gaze and The Big Rot" },
+          { src: "assets/world-to-scale/photo-05.jpg", alt: "Bookshop shelves of photobooks and zines, including Revue Faire, Slow Reader, Stephanie Oursler 5 Cuts and No Honor Amongst Thieves" },
+          { src: "assets/world-to-scale/photo-06.jpg", alt: "An open book, pages 014–015, with grainy black-and-white photos of a wall of pinned pictures and three small snapshots" },
+        ],
+        flipbook: {
+          // Pages of 256CONTACTSHEET.pdf, rendered to images; 32 labeled images per page, A–Z.
+          pages: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
+            src: `assets/world-to-scale/contact-sheet/page-0${n}.jpg`,
+            alt: `Contact sheet page ${n} of 8: a grid of 32 labeled images, from macro textures to satellite views`,
+          })),
+        },
+        // Full book spreads, shown whole, one per row, below the contact sheet.
+        spreads: {
+          images: [
+            { src: "assets/world-to-scale/spread-10-11.jpg", alt: "Pages 10–11: [001] Lettuce Leaf Veins, a close-up of a green lettuce leaf, above [002] Azores, Portugal, an aerial view of fields split by branching forest" },
+            { src: "assets/world-to-scale/spread-12-13.jpg", alt: "Pages 12–13: [003] Cell Structure, magnified cells in yellow, green and violet, above [004] Al Jufrah, Libya, an aerial view of a ringed, cell-like crater" },
+          ],
+        },
+        // The same photos as the World, to Scale row on the home page.
+        bookPhotos: [
+          { src: "assets/world-to-scale/cover.jpg", alt: "Cover of the book World, to Scale, with its spine reading 256 Images of the World" },
+          { src: "assets/world-to-scale/spread.jpg", alt: "Open spread of World, to Scale pairing an aerial view of Nema, Mauritania with a close-up of duckweed" },
+          { src: "assets/world-to-scale/foldout.jpg", alt: "World, to Scale with its fold-out flap opened, showing a grayscale aerial landscape and the intro text" },
+        ],
+      },
+      "scale-up-scale-down": {
+        title: "SCALE UP, SCALE DOWN",
+        name: "Scale Up, Scale Down",
+        images: [
+          { src: "assets/scale-up-scale-down/of-the-scale-of-things.jpg", alt: "Large black type reading Of the Scale of Things, broken up by square tiles of a magnified iridescent green butterfly wing" },
+          { src: "assets/scale-up-scale-down/patterns-in-nature.jpg", alt: "A hand turning a translucent page in a booklet, revealing an essay titled Patterns in Nature" },
+          { src: "assets/scale-up-scale-down/translucent-pages.jpg", alt: "A hand lifting a page printed with a blue and purple aerial landscape over a dark green and red close-up on translucent paper" },
+        ],
+        // Shown whole; each inner list is one row of equal-height images. ratio = width / height.
+        featureRows: [[
+          { src: "assets/scale-up-scale-down/booklets-on-poster.jpg", ratio: 1350 / 1800, alt: "Two small booklets on a black poster with giant white type: one open to a pink page with a Fujifilm screen and a lit gallery wall, one closed with the words Interaction, Function, Context, Significance, Observation" },
+          { src: "assets/scale-up-scale-down/miffy-02-03.jpg", ratio: 2400 / 1560, alt: "Spread numbered 02 and 03: fingers holding a tiny pale blue Miffy figurine beside Tom Sachs's large white Miffy Fountain outside the Aspen Art Museum" },
+        ]],
+        // The same images and animation as the Scale Up, Scale Down row on the home page.
+        bookPhotos: [
+          { src: "assets/scale-up-scale-down/scale-up.jpg", alt: "A person holding up a large stitched poster reading Scale Up, which hides everything but their hands" },
+          { src: "assets/scale-up-scale-down/scale-down.jpg", alt: "A person holding a small black card reading Scale Down in front of their face" },
+          { video: "assets/scale-up-scale-down/quote.mp4", poster: "assets/scale-up-scale-down/quote-still.jpg", alt: "Animated spread with the Steven Holl quote: Scale, our comprehension of the measure of geometry and space, remains essential to experience." },
+        ],
+      },
+      "gotcha": {
+        title: "GOT-CHA!",
+        name: "Got-cha!",
+        images: [],
+        featureRows: [
+          [
+            { src: "assets/gotcha/spread-16-17.jpg", ratio: 2400 / 2550, alt: "Pages 16–17: giant pink condensed type reading GOT-CHA over a blue-tinted photo of a hand turning the knob of a capsule toy machine" },
+            { src: "assets/gotcha/spread-06-07.png", ratio: 540 / 572, alt: "Pages 6–7: three pale blue circular close-ups of a capsule toy machine's plastic surfaces" },
+            { src: "assets/gotcha/spread-10-11.png", ratio: 539 / 573, alt: "Pages 10–11: three blue-tinted circular close-ups of a capsule toy machine's labels, coin slot and lock" },
+          ],
+          [
+            { src: "assets/gotcha/spread-12-13.png", ratio: 538 / 574, alt: "Pages 12–13: three blue-tinted circular close-ups of a capsule toy machine's knob, turning dial and capsule door" },
+            { src: "assets/gotcha/spread-dials.png", ratio: 988 / 1050, alt: "A spread of three pink circular images of a capsule machine's turning dial, each shown at a different angle" },
+            { src: "assets/gotcha/spread-16-17-toys.png", ratio: 550 / 584, alt: "Pages 16–17: pink miniature air-conditioner capsule toys with long antennas, growing larger across the spread, one sitting in a clear blue capsule" },
+          ],
+          [
+            { src: "assets/gotcha/crank-hand.jpg", ratio: 1449 / 1086, alt: "A blue-tinted photo of a capsule toy machine with a pink-tinted arm reaching in to turn its crank" },
+            { src: "assets/gotcha/spread-anticipation.png", ratio: 1149 / 1221, alt: "A text spread with pink boxed essays titled Anticipation and Disappointment about gachapon, each above a blue quote from a collector" },
+          ],
+        ],
+        // The same images and animation as the Got-cha! row on the home page.
+        bookPhotos: [
+          { src: "assets/gotcha/covers.jpg", alt: "Two copies of Got-cha!, with blue and pink covers showing a hand putting a coin into a capsule machine and turning its dial" },
+          { src: "assets/gotcha/binding.jpg", alt: "Close-up of the stitched binding of Got-cha!, with a purple capsule printed on the cover page" },
+          { video: "assets/gotcha/poster.mp4", poster: "assets/gotcha/poster-still.jpg", alt: "Animated spread of Got-cha!: a pink hand points at a blue capsule-toy display of squishy mascots" },
+        ],
+      },
+    };
+    const id = new URLSearchParams(location.search).get("s");
+    const section = sections[id] || sections["world-to-scale"];
+    document.getElementById("section-title").textContent = section.title;
+    document.title = section.name + " — Living Archive";
+
+    // Show the divider above a section, unless the nearest visible element
+    // before it is already a divider (avoids two lines with nothing between).
+    function showRuleAbove(el) {
+      const rule = el.previousElementSibling;
+      let prev = rule.previousElementSibling;
+      while (prev && prev.hidden) prev = prev.previousElementSibling;
+      if (!prev || !prev.classList.contains("rule")) rule.hidden = false;
+    }
+
+    const gallery = document.getElementById("gallery");
+    // One tile per image; no empty placeholders.
+    for (const image of section.images) {
+      const tile = document.createElement("figure");
+      tile.className = "tile";
+      const img = document.createElement("img");
+      img.src = image.src;
+      img.alt = image.alt;
+      img.loading = "lazy";
+      tile.appendChild(img);
+      gallery.appendChild(tile);
+    }
+    if (!section.images.length) {
+      gallery.hidden = true;
+      gallery.nextElementSibling.hidden = true; // its divider
+    }
+
+    if (section.flipbook) {
+      const flipbookEl = document.getElementById("flipbook");
+      flipbookEl.hidden = false;
+      createFlipbook(flipbookEl, section.flipbook);
+    }
+
+    if (section.spreads) {
+      const spreadsEl = document.getElementById("spreads");
+      spreadsEl.hidden = false;
+      if (section.spreads.title) {
+        const heading = document.createElement("h2");
+        heading.className = "spreads-title";
+        heading.textContent = section.spreads.title;
+        spreadsEl.appendChild(heading);
+      }
+      for (const image of section.spreads.images) {
+        const figure = document.createElement("figure");
+        figure.className = "spread";
+        const img = document.createElement("img");
+        img.src = image.src;
+        img.alt = image.alt;
+        img.loading = "lazy";
+        figure.appendChild(img);
+        spreadsEl.appendChild(figure);
+      }
+    }
+
+    if (section.bookPhotos) {
+      const photosEl = document.getElementById("book-photos");
+      photosEl.hidden = false;
+      for (const image of section.bookPhotos) {
+        const figure = document.createElement("figure");
+        figure.className = "book-photo";
+        if (image.video) {
+          // Looping, silent animation (converted from GIF), same as the home page.
+          const video = document.createElement("video");
+          video.src = image.video;
+          video.poster = image.poster;
+          video.muted = true;
+          video.autoplay = true;
+          video.loop = true;
+          video.playsInline = true;
+          video.preload = "metadata";
+          video.setAttribute("aria-label", image.alt);
+          figure.appendChild(video);
+        } else {
+          const img = document.createElement("img");
+          img.src = image.src;
+          img.alt = image.alt;
+          img.loading = "lazy";
+          figure.appendChild(img);
+        }
+        photosEl.appendChild(figure);
+      }
+    }
+
+    if (section.featureRows) {
+      const rowsEl = document.getElementById("feature-rows");
+      rowsEl.hidden = false;
+      for (const row of section.featureRows) {
+        const rowEl = document.createElement("div");
+        rowEl.className = "feature-row";
+        for (const image of row) {
+          const figure = document.createElement("figure");
+          figure.className = "feature";
+          figure.style.flexGrow = image.ratio; // equal heights across the row
+          const img = document.createElement("img");
+          img.src = image.src;
+          img.alt = image.alt;
+          img.loading = "lazy";
+          figure.appendChild(img);
+          rowEl.appendChild(figure);
+        }
+        rowsEl.appendChild(rowEl);
+      }
+    }
+
+    // Dividers last, top to bottom, once we know which sections are shown.
+    for (const el of document.querySelectorAll("#spreads, #feature-rows, #book-photos")) {
+      if (!el.hidden) showRuleAbove(el);
+    }
+  </script>
+</body>
+</html>
